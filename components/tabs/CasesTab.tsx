@@ -142,6 +142,11 @@ export default function CasesTab({
       >
         {visibleCases.map((item, idx) => {
           const firestoreCoverUrl = item.coverMediaId ? mediaUrls[item.coverMediaId] : '';
+          const firstLocalMediaId = item.scenes?.find(
+            (s) => s.mediaId && item.localMediaMap?.[s.mediaId]
+          )?.mediaId;
+          const localCoverUrl = firstLocalMediaId ? (item.localMediaMap?.[firstLocalMediaId] ?? '') : '';
+          const dynamicCoverUrl = localCoverUrl || firestoreCoverUrl;
           const scenesSummary =
             item.scenes && item.scenes.length > 0
               ? formatScenesBadgeSummary(item.scenes, locale)
@@ -173,13 +178,13 @@ export default function CasesTab({
                       screenshotSrc={item.workflowScreenshotSrc}
                       title={t(item.title, locale)}
                     />
-                  ) : item.source === 'firestore' && firestoreCoverUrl ? (
+                  ) : dynamicCoverUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
-                      src={firestoreCoverUrl}
+                      src={dynamicCoverUrl}
                       alt={t(item.title, locale)}
                       referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
+                      className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
                     />
                   ) : item.source === 'firestore' && hasDynamicN8nScene ? (
                     <div
