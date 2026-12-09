@@ -15,6 +15,11 @@ import {
   DEBT_CONTROL_SCENES,
   DEBT_CONTROL_WORKFLOWS,
 } from './debtControlCaseData';
+import {
+  SOCIAL_ANALYTICS_MEDIA_MAP,
+  SOCIAL_ANALYTICS_SCENES,
+  SOCIAL_ANALYTICS_WORKFLOWS,
+} from './socialAnalyticsCaseData';
 
 export interface LocalizedText {
   uk: string;
@@ -554,6 +559,61 @@ export const CASE_STUDIES_DATA: CaseStudyItem[] = [
       company: 'NDA · Україна (Анонімізовано)',
     },
     relatedServiceId: 'ai-agents',
+  },
+  {
+    id: 'social-analytics-bi-suite',
+    imageKey: 'case_retail_bi',
+    scenes: SOCIAL_ANALYTICS_SCENES,
+    localMediaMap: SOCIAL_ANALYTICS_MEDIA_MAP,
+    localWorkflowMap: SOCIAL_ANALYTICS_WORKFLOWS,
+    category: 'bi',
+    categoryLabel: { uk: 'Живий продукт · 2 воркфлоу · 74 ноди', en: 'Live Product · 2 Workflows · 74 Nodes' },
+    industry: { uk: 'SMM & BI-аналітика · 5 платформ', en: 'SMM & BI Analytics · 5 Platforms' },
+    year: '2026',
+    duration: { uk: 'У продакшені', en: 'In Production' },
+    title: {
+      uk: 'Social Analytics BI: 5 соцмереж → n8n Data Tables → Serverless Glassmorphism Dashboard',
+      en: 'Social Analytics BI: 5 Social Platforms → n8n Data Tables → Serverless Glassmorphism Dashboard',
+    },
+    headlineMetric: {
+      uk: '5 платформ · 74 ноди · 0 сторонніх BI-ліцензій',
+      en: '5 platforms · 74 nodes · $0 BI license cost',
+    },
+    summary: {
+      uk: 'Власна виробнича BI-система (2 воркфлоу n8n, 74 ноди): автоматично збирає статистику й коментарі з LinkedIn, Instagram, Threads, Facebook і TikTok у 4 n8n Data Tables, рахує ER/віральність у JSON v2.1 і віддає живий адаптивний веб-дашборд прямо з n8n Webhook.',
+      en: 'Production internal BI platform (2 n8n workflows, 74 nodes): ingests metrics and comments across LinkedIn, Instagram, Threads, Facebook, and TikTok into 4 n8n Data Tables, computes ER & virality in JSON v2.1, and serves a live responsive web dashboard straight from an n8n Webhook.',
+    },
+    challenge: {
+      uk: 'Збір статистики по 5 соцмережах вручну або через браузерні перевірки займав години й витрачав зайві AI-токени, а стандартні BI-платформи вимагали платних підписок і окремого хостингу для простого щоденного моніторингу.',
+      en: 'Tracking analytics across 5 social platforms manually or via browser scraping wasted hours and AI tokens, while third-party BI tools required paid subscriptions and separate frontend hosting.',
+    },
+    solution: {
+      uk: 'Побудовано 2 зв’язані воркфлоу n8n (74 ноди): 1) All Platforms (65 нод) об’єднує Meta Graph API (FB/IG/Threads), Apify (TikTok + коментарі) та гібридний парсер LinkedIn Excel (Python + 5-вкладочний fallback), зберігає зрізи з Upsert у 4 n8n Data Tables і формує BI-звіт JSON v2.1 у Google Drive (економія 85–90% токенів AI-аналітика); 2) Live Dashboard (9 нод) рендерить адаптивний Glassmorphism-дашборд (Desktop + Mobile, темна/світла тема) напряму з n8n Webhook.',
+      en: 'Engineered 2 interconnected n8n workflows (74 nodes): 1) All Platforms (65 nodes) combines Meta Graph API (FB/IG/Threads), Apify (TikTok & comments), and a hybrid LinkedIn Excel parser (Python + 5-sheet native fallback), upserting into 4 n8n Data Tables and exporting BI JSON v2.1 to Google Drive (cutting AI analyst token spend by 85–90%); 2) Live Dashboard (9 nodes) renders a responsive Glassmorphism web dashboard (Desktop + Mobile, dark/light theme) directly from an n8n Webhook.',
+    },
+    stack: [
+      'n8n (2 workflows · 74 nodes)',
+      'n8n Data Tables',
+      'Meta Graph API',
+      'Apify API',
+      'Serverless Web BI (HTML/JS)',
+      'Google Drive API',
+    ],
+    metrics: [
+      { value: '5 / 74', label: { uk: 'Соцмереж і нод у єдиному пайплайні', en: 'Social platforms & nodes in one pipeline' } },
+      { value: '4 Tables', label: { uk: 'Реляційні n8n Data Tables + JSON v2.1', en: 'Relational n8n Data Tables + JSON v2.1' } },
+      { value: '-85–90%', label: { uk: 'Економія токенів AI на регулярній аналітиці', en: 'AI token savings on recurring analytics' } },
+    ],
+    testimonial: {
+      quote: {
+        uk: 'Працює щодня в реальному продакшені: один вебхук відкриває живий дашборд із фільтрами платформ, графіком динаміки, топ-публікаціями та коментарями — без окремого бекенду чи платних BI-сервісів.',
+        en: 'Running daily in real production: a single webhook opens a live dashboard with platform filters, trend charts, top posts, and comments — zero separate backend or paid BI licenses.',
+      },
+      author: { uk: 'Власний продакшен-продукт · 4 сцени вище', en: 'Live Production Product · 4 Scenes Above' },
+      role: { uk: 'Крос-платформна BI-аналітика', en: 'Cross-Platform BI Analytics' },
+      company: 'O. Mykhalskyi · 2026',
+    },
+    relatedServiceId: 'bi-dashboards',
   },
   {
     id: 'retail-powerbi-suite',
