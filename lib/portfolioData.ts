@@ -8,6 +8,13 @@ import type {
   ServiceId,
   TabId,
 } from './portfolioLogic';
+import type { CaseSceneDescriptor } from './caseStudioTypes';
+import type { N8nRawWorkflow } from './n8nWorkflowEngine';
+import {
+  DEBT_CONTROL_MEDIA_MAP,
+  DEBT_CONTROL_SCENES,
+  DEBT_CONTROL_WORKFLOWS,
+} from './debtControlCaseData';
 
 export interface LocalizedText {
   uk: string;
@@ -42,6 +49,9 @@ export interface CaseStudyItem {
   imageKey: 'case_ai_support' | 'case_retail_bi' | 'case_b2b_pipeline' | 'case_logistics_tower';
   n8nPreset?: 'debt-control-15';
   workflowScreenshotSrc?: string;
+  scenes?: CaseSceneDescriptor[];
+  localMediaMap?: Record<string, string>;
+  localWorkflowMap?: Record<string, N8nRawWorkflow>;
   category: Exclude<CaseCategory, 'all'>;
   categoryLabel: LocalizedText;
   industry: LocalizedText;
@@ -493,44 +503,54 @@ export const CASE_STUDIES_DATA: CaseStudyItem[] = [
     imageKey: 'case_b2b_pipeline',
     n8nPreset: 'debt-control-15',
     workflowScreenshotSrc: '/assets/aistudio/image_4c39709d.png',
+    scenes: DEBT_CONTROL_SCENES,
+    localMediaMap: DEBT_CONTROL_MEDIA_MAP,
+    localWorkflowMap: DEBT_CONTROL_WORKFLOWS,
     category: 'ai',
-    categoryLabel: { uk: 'Бойове тестування · n8n', en: 'Live Testing · n8n' },
-    industry: { uk: 'Дистрибуція · 1С + Sheets (Анонімізовано)', en: 'Distribution · ERP + Sheets (Anonymized)' },
+    categoryLabel: { uk: 'Флагман · 7 воркфлоу · 130 нод', en: 'Flagship · 7 Workflows · 130 Nodes' },
+    industry: { uk: 'Дистрибуція · 1С + BI + AI (Анонімізовано)', en: 'Distribution · ERP + BI + AI (Anonymized)' },
     year: '2026',
-    duration: { uk: 'У тестуванні', en: 'In Live Testing' },
+    duration: { uk: 'У бойовому тестуванні', en: 'In Live Production Testing' },
     title: {
-      uk: 'Дебет-контроль: 1С → Google Sheets BI → AI-сторож → Telegram Mini App',
-      en: 'Debit Control: 1C / ERP → Google Sheets BI → AI Watchdog → Telegram Mini App',
+      uk: 'Дебет-контроль: 7 воркфлоу n8n (130 нод) · 1С ETL → Mini App BI → Голосовий AI-агент',
+      en: 'Debit Control: 7 n8n Workflows (130 Nodes) · 1C ETL → Mini App BI → Voice AI Agent',
     },
     headlineMetric: {
-      uk: '190 прогонів · 98.9% · $0 LLM у нормі',
-      en: '190 runs · 98.9% · $0 LLM routine',
+      uk: '7 воркфлоу · 130 нод · $0 LLM у нормі',
+      en: '7 workflows · 130 nodes · $0 routine LLM',
     },
     summary: {
-      uk: 'Реальна система у бойовому тестуванні (6 воркфлоу n8n): підхоплює .xls із 1С через Google Drive Push за 2–5 с, рахує FIFO-борги чистим JS, оновлює 6 вкладок BI та запускає OpenAI лише при аномаліях.',
-      en: 'Real production system in live testing (6 n8n workflows): catches ERP .xls exports via Google Drive Push in 2–5s, runs Pure JS FIFO aging math, syncs 6 BI tabs + Serverless Telegram Mini App, and triggers OpenAI only on anomalies.',
+      uk: 'Повноцінна виробнича екосистема з 7 зв’язаних воркфлоу n8n (130 нод): миттєвий Google Drive Push для .xls із 1С, Pure JS FIFO-движок, Serverless Telegram Mini App BI, 58-нодовий голосовий AI-агент із 8 інструментами, ранкові маршрути та Error Handler.',
+      en: 'Full production ecosystem of 7 interconnected n8n workflows (130 nodes): real-time Google Drive Push for 1C .xls exports, Pure JS FIFO engine, Serverless Telegram Mini App BI, 58-node multimodal Voice AI Agent with 8 tools, daily routes, and centralized Error Handler.',
     },
     challenge: {
-      uk: 'Щоденна звірка дебіторської заборгованості з 1С займала до 1.5 години ручної роботи, створювала ризик перезапису коментарів менеджерів у таблицях і затримувала виявлення прострочки чи підозрілих повернень.',
-      en: 'Daily accounts-receivable reconciliation from ERP took up to 1.5 hours of manual spreadsheet work, risked overwriting manager notes, and delayed detection of overdue accounts or unusual returns.',
+      uk: 'Щоденна звірка дебіторської заборгованості з 1С займала до 1.5 години ручної роботи, створювала ризик перезапису коментарів менеджерів у таблицях, а керівник і торгова команда не мали швидкого мобільного доступу до боргів і прострочки у дорозі.',
+      en: 'Daily accounts-receivable reconciliation from ERP took up to 1.5 hours of manual spreadsheet work, risked overwriting manager notes, and left leadership and field reps without fast mobile access to overdue balances on the road.',
     },
     solution: {
-      uk: 'Побудовано 6 зв’язаних воркфлоу n8n: Google Drive Push ловить новий .xls, Pure JS FIFO-движок рахує борги та світлофор прострочки (≤7д / 8–21д / >21д) зі збереженням коментарів, SplitInBatches оновлює 6 вкладок Google Sheets BI, IF-фільтр викликає OpenAI лише при аномаліях ($0 у штатні дні), а поверх працює Serverless Telegram Mini App і голосовий AI-агент українською.',
-      en: 'Engineered 6 interconnected n8n workflows: Google Drive Push picks up new .xls exports, a Pure JS FIFO engine computes debt aging tiers (≤7d / 8–21d / >21d) while preserving notes, SplitInBatches updates 6 Google Sheets BI tabs, an IF gate triggers OpenAI only on anomalies ($0 on normal days), paired with a Serverless Telegram Mini App and voice AI assistant.',
+      uk: 'Зібрано 7 модульних воркфлоу n8n (130 нод): 1) Google Drive Push (13 нод) ловить .xls за 2–5 с без polling; 2) 1С ETL & FIFO (19 нод) рахує борги чистим JS, оновлює 6 вкладок Google Sheets BI і викликає OpenAI лише при аномаліях ($0 у штатні дні); 3) Telegram Mini App (16 нод) віддає serverless веб-дашборд і безпечно зберігає коментарі; 4) Голосовий AI-агент (58 нод) + 5) Tools Sub-workflow (14 нод) обробляють голос, фото, .xls і текст через 8 інструментів із HITL-підтвердженням, TTS і логуванням токенів в AI_Витрати; 6) Маршрут дня о 09:00 (6 нод); 7) Error Handler (4 ноди).',
+      en: 'Engineered 7 modular n8n workflows (130 nodes): 1) Google Drive Push (13 nodes) catches new .xls files in 2–5s without polling; 2) 1C ETL & FIFO (19 nodes) computes aging in Pure JS, updates 6 Sheets BI tabs, and calls OpenAI only on anomalies ($0 routine); 3) Telegram Mini App (16 nodes) serves a serverless mobile BI dashboard with safe write-back; 4) Voice AI Agent (58 nodes) + 5) Modular Tools sub-workflow (14 nodes) handle voice, photos, .xls, and text across 8 tools with HITL confirmation, TTS, and AI_Cost token logging; 6) Daily Route at 09:00 (6 nodes); 7) Centralized Error Handler (4 nodes).',
     },
-    stack: ['n8n', 'JavaScript (FIFO)', 'OpenAI API', 'Google Sheets BI', 'Google Drive Push', 'Telegram Mini App'],
+    stack: [
+      'n8n (7 workflows · 130 nodes)',
+      'OpenAI LLM / Vision / Whisper / TTS',
+      'JavaScript (FIFO)',
+      'Telegram Mini App',
+      'Google Sheets BI',
+      'Google Drive Push',
+    ],
     metrics: [
-      { value: '190 / 98.9%', label: { uk: 'Тест-прогонів і фактична стабільність', en: 'Test runs & verified reliability' } },
-      { value: '$0.00 LLM', label: { uk: 'У нормальні дні (умовний IF-фільтр)', en: 'On normal days via conditional IF gate' } },
-      { value: '11.5 с', label: { uk: 'Середній цикл від .xls до BI і Telegram', en: 'Avg end-to-end sync to BI & Telegram' } },
+      { value: '7 / 130', label: { uk: 'Активних воркфлоу та нод в екосистемі', en: 'Active workflows & nodes in production' } },
+      { value: '190+ / 98.9%', label: { uk: 'Тест-прогонів і фактична стабільність', en: 'Test runs & verified reliability' } },
+      { value: '$0 / ~7.7 с', label: { uk: 'LLM у штатні дні · медіана AI-агента', en: 'Routine LLM cost · AI agent median speed' } },
     ],
     testimonial: {
       quote: {
-        uk: 'Система проходить реальне бойове тестування: щоранку керівництво отримує в Telegram чітке зведення прострочки, світлофор боргів і попередження про аномалії без ручної звірки в Excel.',
-        en: 'Currently in live production testing: leadership gets a clean Telegram brief with overdue aging tiers, deltas, and AI anomaly flags without manual spreadsheet reconciliation.',
+        uk: 'Система працює в реальному бойовому тестуванні: керівник бачить усі борги в Telegram Mini App за 5 секунд, може спитати голосом у AI-агента, а о 09:00 команда отримує готовий маршрут збору коштів без жодного ручного Excel.',
+        en: 'Running in live production testing: leadership checks all AR metrics in Telegram Mini App in 5 seconds, queries the voice AI agent on the go, and receives an automated 09:00 collection route with zero manual Excel.',
       },
-      author: { uk: 'Підтверджена телеметрія', en: 'Verified Live Telemetry' },
-      role: { uk: 'Дистрибуційний бізнес', en: 'Distribution Operations' },
+      author: { uk: 'Підтверджена телеметрія · 9 сцен вище', en: 'Verified Live Telemetry · 9 Scenes Above' },
+      role: { uk: 'Дистрибуційний бізнес · Повний цикл', en: 'Distribution Operations · End-to-End' },
       company: 'NDA · Україна (Анонімізовано)',
     },
     relatedServiceId: 'ai-agents',

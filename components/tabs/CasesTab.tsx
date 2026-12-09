@@ -338,16 +338,39 @@ export default function CasesTab({
                 {selectedCase.scenes && selectedCase.scenes.length > 0 ? (
                   /* Multi-Scene Dynamic Case (n8n JSON + Telegram / Web UI / Annotated Screenshots) */
                   <div className="space-y-5">
-                    <h3
-                      id="case-modal-title"
-                      className="text-xl sm:text-2xl font-semibold tracking-tight text-[#161513] dark:text-[#F5F3EE] leading-snug"
-                    >
-                      {t(selectedCase.title, locale)}
-                    </h3>
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <h3
+                        id="case-modal-title"
+                        className="text-xl sm:text-2xl font-semibold tracking-tight text-[#161513] dark:text-[#F5F3EE] leading-snug"
+                      >
+                        {t(selectedCase.title, locale)}
+                      </h3>
+
+                      {selectedCase.n8nPreset && onLaunchN8nCase && (
+                        <button
+                          type="button"
+                          data-testid="launch-case-n8n-canvas-btn"
+                          onClick={() => {
+                            const preset = selectedCase.n8nPreset!;
+                            setSelectedCaseId(null);
+                            onLaunchN8nCase(preset);
+                          }}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border border-[#CC4518]/45 dark:border-[#FB8356]/50 bg-[#FFF2EB] dark:bg-[#2B1A13] text-[#C84317] dark:text-[#FB8356] hover:bg-[#FFE6D9] dark:hover:bg-[#3A2218] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                        >
+                          <Play className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>
+                            {locale === 'uk'
+                              ? 'Запустити на головній схемі'
+                              : 'Run on Live Canvas'}
+                          </span>
+                        </button>
+                      )}
+                    </div>
 
                     <MultiSceneCaseViewer
                       scenes={selectedCase.scenes}
-                      localMediaMap={mediaUrls}
+                      localMediaMap={{ ...mediaUrls, ...(selectedCase.localMediaMap ?? {}) }}
+                      localWorkflowMap={selectedCase.localWorkflowMap}
                     />
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
