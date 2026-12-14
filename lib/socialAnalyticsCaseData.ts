@@ -1,10 +1,14 @@
-// Auto-generated sanitized snapshot of the 2-workflow (74-node) Social Analytics n8n ecosystem.
+// Auto-generated sanitized snapshot of the 2-workflow (87-node, 6-platform) Social Analytics n8n ecosystem.
 // Sanitized, zero PII, 100% real production architecture.
 import type { CaseSceneDescriptor } from './caseStudioTypes';
 import type { N8nRawWorkflow } from './n8nWorkflowEngine';
 
 export const SOCIAL_ANALYTICS_MEDIA_MAP: Record<string, string> = {
   "sa-ui-desktop": "/assets/cases/social-analytics/dashboard-desktop.jpg",
+  "sa-ui-dynamics": "/assets/cases/social-analytics/dashboard-dynamics.jpg",
+  "sa-ui-posts": "/assets/cases/social-analytics/dashboard-posts.jpg",
+  "sa-ui-comments": "/assets/cases/social-analytics/dashboard-comments.jpg",
+  "sa-ui-analytics": "/assets/cases/social-analytics/dashboard-analytics.jpg",
   "sa-ui-mobile": "/assets/cases/social-analytics/dashboard-mobile.jpg"
 };
 
@@ -18,8 +22,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Імпорт аналітики LinkedIn",
         "type": "n8n-nodes-base.formTrigger",
         "position": [
-          640,
-          1872
+          80,
+          140
         ],
         "disabled": false
       },
@@ -28,8 +32,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Parse Excel",
         "type": "n8n-nodes-base.httpRequest",
         "position": [
-          1632,
-          896
+          440,
+          120
         ],
         "disabled": false
       },
@@ -38,8 +42,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Save Summary",
         "type": "n8n-nodes-base.dataTable",
         "position": [
-          3184,
-          256
+          2660,
+          120
         ],
         "disabled": false
       },
@@ -48,8 +52,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Split Daily",
         "type": "n8n-nodes-base.splitOut",
         "position": [
-          3184,
-          448
+          2660,
+          340
         ],
         "disabled": false
       },
@@ -58,8 +62,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Upsert Daily",
         "type": "n8n-nodes-base.dataTable",
         "position": [
-          3408,
-          448
+          2940,
+          340
         ],
         "disabled": false
       },
@@ -68,8 +72,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Split Posts",
         "type": "n8n-nodes-base.splitOut",
         "position": [
-          3184,
-          736
+          2660,
+          560
         ],
         "disabled": false
       },
@@ -78,8 +82,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Upsert Posts",
         "type": "n8n-nodes-base.dataTable",
         "position": [
-          3408,
-          736
+          2940,
+          560
         ],
         "disabled": false
       },
@@ -88,8 +92,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Python OK?",
         "type": "n8n-nodes-base.if",
         "position": [
-          1888,
-          800
+          680,
+          120
         ],
         "disabled": false
       },
@@ -98,8 +102,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Restore File",
         "type": "n8n-nodes-base.code",
         "position": [
-          2128,
-          1376
+          920,
+          420
         ],
         "disabled": false
       },
@@ -108,8 +112,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "ВІДКРИТТЯ",
         "type": "n8n-nodes-base.extractFromFile",
         "position": [
-          2352,
-          992
+          1180,
+          140
         ],
         "disabled": false
       },
@@ -118,8 +122,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "ЗАЛУЧЕННЯ",
         "type": "n8n-nodes-base.extractFromFile",
         "position": [
-          2352,
-          1184
+          1180,
+          280
         ],
         "disabled": false
       },
@@ -128,8 +132,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "ПОСЛІДОВНИКИ",
         "type": "n8n-nodes-base.extractFromFile",
         "position": [
-          2352,
-          1376
+          1180,
+          420
         ],
         "disabled": false
       },
@@ -138,8 +142,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "НЕЩОДАВНІ ДОПИСИ",
         "type": "n8n-nodes-base.extractFromFile",
         "position": [
-          2352,
-          1568
+          1180,
+          560
         ],
         "disabled": false
       },
@@ -148,8 +152,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "НАЙКРАЩІ ДОПИСИ",
         "type": "n8n-nodes-base.extractFromFile",
         "position": [
-          2352,
-          1760
+          1180,
+          700
         ],
         "disabled": false
       },
@@ -158,8 +162,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Wait All Sheets",
         "type": "n8n-nodes-base.merge",
         "position": [
-          2576,
-          1328
+          1460,
+          420
         ],
         "disabled": false
       },
@@ -168,8 +172,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Parse Native",
         "type": "n8n-nodes-base.code",
         "position": [
-          2800,
-          1376
+          1720,
+          420
         ],
         "disabled": false
       },
@@ -178,8 +182,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "FB Page Posts + Insights",
         "type": "n8n-nodes-base.httpRequest",
         "position": [
-          1632,
-          1328
+          520,
+          1020
         ],
         "disabled": false
       },
@@ -188,8 +192,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Parse FB Analytics",
         "type": "n8n-nodes-base.code",
         "position": [
-          2208,
-          1152
+          1360,
+          1020
         ],
         "disabled": false
       },
@@ -198,8 +202,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "FB Page Overview + Daily",
         "type": "n8n-nodes-base.httpRequest",
         "position": [
-          1840,
-          1216
+          940,
+          1020
         ],
         "disabled": false
       },
@@ -208,8 +212,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "IG Account + Daily Insights",
         "type": "n8n-nodes-base.httpRequest",
         "position": [
-          1600,
-          2544
+          520,
+          1620
         ],
         "disabled": false
       },
@@ -218,8 +222,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "IG Media + Insights",
         "type": "n8n-nodes-base.httpRequest",
         "position": [
-          1808,
-          2432
+          940,
+          1620
         ],
         "disabled": false
       },
@@ -228,8 +232,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Parse IG Analytics",
         "type": "n8n-nodes-base.code",
         "position": [
-          2080,
-          2352
+          1360,
+          1620
         ],
         "disabled": false
       },
@@ -238,8 +242,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Split Comments",
         "type": "n8n-nodes-base.splitOut",
         "position": [
-          3408,
-          944
+          2660,
+          780
         ],
         "disabled": false
       },
@@ -248,8 +252,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Upsert Comments",
         "type": "n8n-nodes-base.dataTable",
         "position": [
-          4464,
-          1072
+          3480,
+          880
         ],
         "disabled": false
       },
@@ -258,8 +262,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Threads Followers",
         "type": "n8n-nodes-base.httpRequest",
         "position": [
-          1600,
-          2160
+          440,
+          1320
         ],
         "disabled": false
       },
@@ -268,8 +272,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Threads Daily Insights",
         "type": "n8n-nodes-base.httpRequest",
         "position": [
-          1728,
-          2016
+          650,
+          1320
         ],
         "disabled": false
       },
@@ -278,8 +282,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Threads Posts List",
         "type": "n8n-nodes-base.httpRequest",
         "position": [
-          1840,
-          1872
+          860,
+          1320
         ],
         "disabled": false
       },
@@ -288,8 +292,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Split Threads Posts",
         "type": "n8n-nodes-base.splitOut",
         "position": [
-          1952,
-          1760
+          1070,
+          1320
         ],
         "disabled": false
       },
@@ -298,8 +302,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Threads Post Insights",
         "type": "n8n-nodes-base.httpRequest",
         "position": [
-          2080,
-          1680
+          1280,
+          1320
         ],
         "disabled": false
       },
@@ -308,8 +312,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Threads Post Replies",
         "type": "n8n-nodes-base.httpRequest",
         "position": [
-          2208,
-          1616
+          1490,
+          1320
         ],
         "disabled": false
       },
@@ -318,8 +322,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Parse Threads Analytics",
         "type": "n8n-nodes-base.code",
         "position": [
-          2384,
-          1616
+          1720,
+          1320
         ],
         "disabled": false
       },
@@ -328,8 +332,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Prepare LI Post URLs",
         "type": "n8n-nodes-base.code",
         "position": [
-          3184,
-          1232
+          2520,
+          1040
         ],
         "disabled": false
       },
@@ -338,8 +342,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Apify LI Comments",
         "type": "n8n-nodes-base.httpRequest",
         "position": [
-          3408,
-          1232
+          2740,
+          1040
         ],
         "disabled": false
       },
@@ -348,8 +352,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Parse LI Comments",
         "type": "n8n-nodes-base.code",
         "position": [
-          3680,
-          1168
+          2960,
+          1040
         ],
         "disabled": false
       },
@@ -358,8 +362,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Normalize Data",
         "type": "n8n-nodes-base.code",
         "position": [
-          2960,
-          672
+          2360,
+          480
         ],
         "disabled": false
       },
@@ -368,8 +372,18 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Normalize Comments",
         "type": "n8n-nodes-base.code",
         "position": [
-          4080,
-          976
+          3300,
+          880
+        ],
+        "disabled": false
+      },
+      {
+        "id": "58005bc3-d37f-4cb6-9065-5fc67c69b664",
+        "name": "Sticky Note",
+        "type": "n8n-nodes-base.stickyNote",
+        "position": [
+          380,
+          -60
         ],
         "disabled": false
       },
@@ -378,8 +392,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Merge",
         "type": "n8n-nodes-base.merge",
         "position": [
-          4704,
-          784
+          3760,
+          480
         ],
         "disabled": false
       },
@@ -388,8 +402,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Build JSON Snapshot",
         "type": "n8n-nodes-base.code",
         "position": [
-          5632,
-          800
+          4680,
+          480
         ],
         "disabled": false
       },
@@ -398,8 +412,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Convert to File",
         "type": "n8n-nodes-base.convertToFile",
         "position": [
-          5856,
-          800
+          4900,
+          480
         ],
         "disabled": false
       },
@@ -408,8 +422,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Upload file",
         "type": "n8n-nodes-base.googleDrive",
         "position": [
-          6080,
-          800
+          5120,
+          480
         ],
         "disabled": false
       },
@@ -418,8 +432,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Merge1",
         "type": "n8n-nodes-base.merge",
         "position": [
-          2736,
-          624
+          2120,
+          480
         ],
         "disabled": false
       },
@@ -428,8 +442,18 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Merge2",
         "type": "n8n-nodes-base.merge",
         "position": [
-          3856,
-          976
+          3120,
+          880
+        ],
+        "disabled": false
+      },
+      {
+        "id": "5962e706-d073-4733-81aa-ee6bbc141c02",
+        "name": "Sticky Note1",
+        "type": "n8n-nodes-base.stickyNote",
+        "position": [
+          2060,
+          -60
         ],
         "disabled": false
       },
@@ -438,8 +462,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Format Parser Error",
         "type": "n8n-nodes-base.code",
         "position": [
-          3904,
-          1872
+          2180,
+          1460
         ],
         "disabled": false
       },
@@ -448,8 +472,58 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Insert row",
         "type": "n8n-nodes-base.dataTable",
         "position": [
-          4048,
-          1872
+          2480,
+          1460
+        ],
+        "disabled": false
+      },
+      {
+        "id": "db916986-1d3e-486d-8fcf-0374d6683329",
+        "name": "Sticky Note2",
+        "type": "n8n-nodes-base.stickyNote",
+        "position": [
+          380,
+          920
+        ],
+        "disabled": false
+      },
+      {
+        "id": "5a5ffac3-4b48-4328-85fc-74eefa680ce2",
+        "name": "Sticky Note3",
+        "type": "n8n-nodes-base.stickyNote",
+        "position": [
+          380,
+          1220
+        ],
+        "disabled": false
+      },
+      {
+        "id": "e046206c-ea54-439b-a977-0c03b892e98a",
+        "name": "Sticky Note4",
+        "type": "n8n-nodes-base.stickyNote",
+        "position": [
+          380,
+          1520
+        ],
+        "disabled": false
+      },
+      {
+        "id": "bd621fb7-db99-4d50-8401-f75125503e1c",
+        "name": "Sticky Note5",
+        "type": "n8n-nodes-base.stickyNote",
+        "position": [
+          2060,
+          1340
+        ],
+        "disabled": false
+      },
+      {
+        "id": "8677527b-ff09-470c-a1db-d98881d5ea50",
+        "name": "Sticky Note6",
+        "type": "n8n-nodes-base.stickyNote",
+        "position": [
+          3700,
+          -60
         ],
         "disabled": false
       },
@@ -458,8 +532,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Apify TT Profile",
         "type": "n8n-nodes-base.httpRequest",
         "position": [
-          1584,
-          2928
+          460,
+          1920
         ],
         "disabled": false
       },
@@ -468,8 +542,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Parse TikTok Analytics",
         "type": "n8n-nodes-base.code",
         "position": [
-          1792,
-          2832
+          770,
+          1920
         ],
         "disabled": false
       },
@@ -478,8 +552,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Prepare TT Post URLs",
         "type": "n8n-nodes-base.code",
         "position": [
-          1984,
-          2832
+          1080,
+          1920
         ],
         "disabled": false
       },
@@ -488,8 +562,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Apify TT Comments",
         "type": "n8n-nodes-base.httpRequest",
         "position": [
-          2144,
-          2832
+          1390,
+          1920
         ],
         "disabled": false
       },
@@ -498,8 +572,18 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Parse TT Comments",
         "type": "n8n-nodes-base.code",
         "position": [
-          2368,
-          2768
+          1700,
+          1920
+        ],
+        "disabled": false
+      },
+      {
+        "id": "da7e084c-4cc3-474d-8816-390bb9629749",
+        "name": "Sticky Note7",
+        "type": "n8n-nodes-base.stickyNote",
+        "position": [
+          380,
+          1820
         ],
         "disabled": false
       },
@@ -508,8 +592,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Prepare Full Dump",
         "type": "n8n-nodes-base.code",
         "position": [
-          4928,
-          816
+          3980,
+          480
         ],
         "disabled": false
       },
@@ -518,8 +602,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Get All Summary",
         "type": "n8n-nodes-base.dataTable",
         "position": [
-          5168,
-          624
+          4220,
+          240
         ],
         "disabled": false
       },
@@ -528,8 +612,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Get All Daily",
         "type": "n8n-nodes-base.dataTable",
         "position": [
-          5168,
-          768
+          4220,
+          400
         ],
         "disabled": false
       },
@@ -538,8 +622,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Get All Posts",
         "type": "n8n-nodes-base.dataTable",
         "position": [
-          5168,
-          912
+          4220,
+          560
         ],
         "disabled": false
       },
@@ -548,8 +632,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Get All Comments",
         "type": "n8n-nodes-base.dataTable",
         "position": [
-          5168,
-          1056
+          4220,
+          720
         ],
         "disabled": false
       },
@@ -558,8 +642,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Merge Full Dump",
         "type": "n8n-nodes-base.merge",
         "position": [
-          5424,
-          768
+          4460,
+          480
         ],
         "disabled": false
       },
@@ -568,8 +652,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Webhook",
         "type": "n8n-nodes-base.webhook",
         "position": [
-          640,
-          2048
+          80,
+          340
         ],
         "disabled": false
       },
@@ -578,8 +662,98 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Respond to Webhook",
         "type": "n8n-nodes-base.respondToWebhook",
         "position": [
-          6304,
-          800
+          5340,
+          480
+        ],
+        "disabled": false
+      },
+      {
+        "id": "sticky-sa-hero",
+        "name": "Sticky Note — Hero Banner",
+        "type": "n8n-nodes-base.stickyNote",
+        "position": [
+          -40,
+          -280
+        ],
+        "disabled": false
+      },
+      {
+        "id": "sticky-sa-triggers",
+        "name": "Sticky Note — 1. Triggers",
+        "type": "n8n-nodes-base.stickyNote",
+        "position": [
+          -40,
+          -60
+        ],
+        "disabled": false
+      },
+      {
+        "id": "2001af98-8767-49f3-86b5-bae2ecda5d98",
+        "name": "Sticky Note — 7. YouTube",
+        "type": "n8n-nodes-base.stickyNote",
+        "position": [
+          380,
+          2120
+        ],
+        "disabled": false
+      },
+      {
+        "id": "5477df5c-d975-4b29-b082-b39fba05bb43",
+        "name": "YT Channel Info",
+        "type": "n8n-nodes-base.httpRequest",
+        "position": [
+          460,
+          2220
+        ],
+        "disabled": false
+      },
+      {
+        "id": "284d527f-bddd-4914-af0a-bce1864704d4",
+        "name": "YT Daily Analytics",
+        "type": "n8n-nodes-base.httpRequest",
+        "position": [
+          720,
+          2220
+        ],
+        "disabled": false
+      },
+      {
+        "id": "2ff063fb-6987-4a4f-9f27-d911ecec0ecb",
+        "name": "YT Playlist Videos",
+        "type": "n8n-nodes-base.httpRequest",
+        "position": [
+          980,
+          2220
+        ],
+        "disabled": false
+      },
+      {
+        "id": "e7cb445b-cd63-4cc9-b9df-b02a4718dbe5",
+        "name": "YT Videos Details",
+        "type": "n8n-nodes-base.httpRequest",
+        "position": [
+          1240,
+          2220
+        ],
+        "disabled": false
+      },
+      {
+        "id": "52e9f5dc-cf89-45b3-959c-d12bf983deef",
+        "name": "YT Channel Comments",
+        "type": "n8n-nodes-base.httpRequest",
+        "position": [
+          1500,
+          2220
+        ],
+        "disabled": false
+      },
+      {
+        "id": "d236dc1b-a738-4e96-b499-7310ba033443",
+        "name": "Parse YouTube Analytics",
+        "type": "n8n-nodes-base.code",
+        "position": [
+          1760,
+          2220
         ],
         "disabled": false
       }
@@ -610,6 +784,11 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
             },
             {
               "node": "Apify TT Profile",
+              "type": "main",
+              "index": 0
+            },
+            {
+              "node": "YT Channel Info",
               "type": "main",
               "index": 0
             }
@@ -1385,6 +1564,11 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
               "node": "Apify TT Profile",
               "type": "main",
               "index": 0
+            },
+            {
+              "node": "YT Channel Info",
+              "type": "main",
+              "index": 0
             }
           ]
         ]
@@ -1396,6 +1580,79 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
               "node": "Respond to Webhook",
               "type": "main",
               "index": 0
+            }
+          ]
+        ]
+      },
+      "YT Channel Info": {
+        "main": [
+          [
+            {
+              "node": "YT Daily Analytics",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Format Parser Error",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "YT Daily Analytics": {
+        "main": [
+          [
+            {
+              "node": "YT Playlist Videos",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "YT Playlist Videos": {
+        "main": [
+          [
+            {
+              "node": "YT Videos Details",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "YT Videos Details": {
+        "main": [
+          [
+            {
+              "node": "YT Channel Comments",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "YT Channel Comments": {
+        "main": [
+          [
+            {
+              "node": "Parse YouTube Analytics",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Parse YouTube Analytics": {
+        "main": [
+          [
+            {
+              "node": "Merge1",
+              "type": "main",
+              "index": 5
             }
           ]
         ]
@@ -1411,58 +1668,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Webhook",
         "type": "n8n-nodes-base.webhook",
         "position": [
-          0,
-          160
-        ],
-        "disabled": false
-      },
-      {
-        "id": "6ceb7018-d77b-46ba-a921-a636f72a4063",
-        "name": "Get All Summary",
-        "type": "n8n-nodes-base.dataTable",
-        "position": [
-          224,
-          -128
-        ],
-        "disabled": false
-      },
-      {
-        "id": "c006dfea-41b4-4fdc-a4d6-24bfe3243244",
-        "name": "Get All Daily",
-        "type": "n8n-nodes-base.dataTable",
-        "position": [
-          224,
-          64
-        ],
-        "disabled": false
-      },
-      {
-        "id": "7ef1e271-94cf-4990-a6fc-d1f25f6b443b",
-        "name": "Get All Posts",
-        "type": "n8n-nodes-base.dataTable",
-        "position": [
-          224,
-          256
-        ],
-        "disabled": false
-      },
-      {
-        "id": "88bd7f4a-a821-40f8-a6a8-21c43c3c3d2d",
-        "name": "Get All Comments",
-        "type": "n8n-nodes-base.dataTable",
-        "position": [
-          224,
-          448
-        ],
-        "disabled": false
-      },
-      {
-        "id": "aa2ed047-5bbd-431e-bf18-ffb13d797f3e",
-        "name": "Merge Full Dump",
-        "type": "n8n-nodes-base.merge",
-        "position": [
-          448,
-          128
+          40,
+          260
         ],
         "disabled": false
       },
@@ -1471,8 +1678,58 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Build JSON Snapshot",
         "type": "n8n-nodes-base.code",
         "position": [
-          672,
-          160
+          960,
+          260
+        ],
+        "disabled": false
+      },
+      {
+        "id": "6ceb7018-d77b-46ba-a921-a636f72a4063",
+        "name": "Get All Summary",
+        "type": "n8n-nodes-base.dataTable",
+        "position": [
+          380,
+          50
+        ],
+        "disabled": false
+      },
+      {
+        "id": "c006dfea-41b4-4fdc-a4d6-24bfe3243244",
+        "name": "Get All Daily",
+        "type": "n8n-nodes-base.dataTable",
+        "position": [
+          380,
+          190
+        ],
+        "disabled": false
+      },
+      {
+        "id": "7ef1e271-94cf-4990-a6fc-d1f25f6b443b",
+        "name": "Get All Posts",
+        "type": "n8n-nodes-base.dataTable",
+        "position": [
+          380,
+          330
+        ],
+        "disabled": false
+      },
+      {
+        "id": "88bd7f4a-a821-40f8-a6a8-21c43c3c3d2d",
+        "name": "Get All Comments",
+        "type": "n8n-nodes-base.dataTable",
+        "position": [
+          380,
+          470
+        ],
+        "disabled": false
+      },
+      {
+        "id": "aa2ed047-5bbd-431e-bf18-ffb13d797f3e",
+        "name": "Merge Full Dump",
+        "type": "n8n-nodes-base.merge",
+        "position": [
+          700,
+          260
         ],
         "disabled": false
       },
@@ -1481,8 +1738,8 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Render Dashboard HTML",
         "type": "n8n-nodes-base.code",
         "position": [
-          896,
-          160
+          1220,
+          260
         ],
         "disabled": false
       },
@@ -1491,39 +1748,53 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
         "name": "Respond to Webhook",
         "type": "n8n-nodes-base.respondToWebhook",
         "position": [
-          1120,
-          160
+          1480,
+          260
+        ],
+        "disabled": false
+      },
+      {
+        "id": "sticky-ld-hero",
+        "name": "Sticky Note — Hero Banner",
+        "type": "n8n-nodes-base.stickyNote",
+        "position": [
+          -60,
+          -280
+        ],
+        "disabled": false
+      },
+      {
+        "id": "sticky-ld-1",
+        "name": "Sticky Note — 1. Trigger",
+        "type": "n8n-nodes-base.stickyNote",
+        "position": [
+          -60,
+          -80
+        ],
+        "disabled": false
+      },
+      {
+        "id": "sticky-ld-2",
+        "name": "Sticky Note — 2. Data Fetch",
+        "type": "n8n-nodes-base.stickyNote",
+        "position": [
+          260,
+          -80
+        ],
+        "disabled": false
+      },
+      {
+        "id": "sticky-ld-3",
+        "name": "Sticky Note — 3. Render BI",
+        "type": "n8n-nodes-base.stickyNote",
+        "position": [
+          620,
+          -80
         ],
         "disabled": false
       }
     ],
     "connections": {
-      "Webhook": {
-        "main": [
-          [
-            {
-              "node": "Get All Summary",
-              "type": "main",
-              "index": 0
-            },
-            {
-              "node": "Get All Daily",
-              "type": "main",
-              "index": 0
-            },
-            {
-              "node": "Get All Posts",
-              "type": "main",
-              "index": 0
-            },
-            {
-              "node": "Get All Comments",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      },
       "Get All Summary": {
         "main": [
           [
@@ -1579,6 +1850,32 @@ export const SOCIAL_ANALYTICS_WORKFLOWS: Record<string, N8nRawWorkflow> = {
           ]
         ]
       },
+      "Webhook": {
+        "main": [
+          [
+            {
+              "node": "Get All Summary",
+              "type": "main",
+              "index": 0
+            },
+            {
+              "node": "Get All Daily",
+              "type": "main",
+              "index": 0
+            },
+            {
+              "node": "Get All Posts",
+              "type": "main",
+              "index": 0
+            },
+            {
+              "node": "Get All Comments",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
       "Build JSON Snapshot": {
         "main": [
           [
@@ -1609,61 +1906,133 @@ export const SOCIAL_ANALYTICS_SCENES: CaseSceneDescriptor[] = [
   {
     "id": "sa-scene-desktop-ui",
     "kind": "ui-web",
-    "titleUk": "Live BI Dashboard (Desktop)",
-    "titleEn": "Live BI Dashboard (Desktop)",
-    "captionUk": "Реальний живий Zero-Scroll Dark Glassmorphism веб-дашборд, що рендериться прямо з n8n Webhook на базі 4 Data Tables без окремого фронтенд-сервера.",
-    "captionEn": "Real live Zero-Scroll Dark Glassmorphism web BI dashboard rendered directly from an n8n Webhook over 4 Data Tables with zero separate frontend hosting.",
+    "titleUk": "1. Огляд — пульс 6 соцмереж",
+    "titleEn": "1. Overview — 6-Platform Pulse",
+    "captionUk": "Головний Zero-Scroll Glassmorphism-екран: 4 KPI-картки, зріз по лідерах, порівняння всіх 6 платформ (LinkedIn, Facebook, Instagram, Threads, TikTok, YouTube), кнопка «Оновити дані» в 1 клік та робота як Telegram Mini App.",
+    "captionEn": "Main Zero-Scroll Glassmorphism view: 4 KPI cards, top-3 leaders, 6-platform comparison (LinkedIn, Facebook, Instagram, Threads, TikTok, YouTube), 1-click Refresh with live timer, and native Telegram Mini App support.",
     "mediaId": "sa-ui-desktop",
     "n8nWorkflowId": "",
     "hotspots": [
       {
         "id": "hs-sa-1",
-        "xPct": 34,
-        "yPct": 24,
-        "titleUk": "KPI та віральність по 5 платформах",
-        "titleEn": "5-Platform KPIs & Virality",
-        "noteUk": "Охоплення, підписники, ER та індекс віральності перераховуються автоматично в реальному часі з єдиного JSON v2.1.",
-        "noteEn": "Impressions, followers, engagement rate, and virality index computed live from a unified JSON v2.1 BI layer."
+        "xPct": 84,
+        "yPct": 5,
+        "titleUk": "Оновлення в 1 клік + перемикач теми",
+        "titleEn": "1-Click Refresh + Theme Toggle",
+        "noteUk": "Кнопка «Оновити дані» запускає паралельний збір із 6 соцмереж із живим таймером прогресу та автобекапом JSON у Google Диск.",
+        "noteEn": "The Refresh button triggers parallel ingestion across all 6 platforms with a live progress timer and automatic Google Drive JSON backup."
       },
       {
         "id": "hs-sa-2",
-        "xPct": 68,
-        "yPct": 62,
-        "titleUk": "Динаміка, формати та топ-контент",
-        "titleEn": "Trends, Formats & Top Posts",
-        "noteUk": "Порівняння платформ, найкращих днів тижня, ефективності форматів (Відео / Фото) і коментарів зовнішньої аудиторії.",
-        "noteEn": "Cross-platform comparison, best publishing weekdays, format efficiency (Video / Image), and external comment tracking."
+        "xPct": 78,
+        "yPct": 58,
+        "titleUk": "Рейтинг 6 платформ (включно з YouTube)",
+        "titleEn": "6-Platform Ranking (incl. YouTube)",
+        "noteUk": "Частка охоплення, підписники та ER% по TikTok, Instagram, LinkedIn, Threads, Facebook і YouTube. Клік миттєво фільтрує весь дашборд.",
+        "noteEn": "Reach share, followers, and ER% across TikTok, Instagram, LinkedIn, Threads, Facebook, and YouTube. Clicking any row filters the entire BI dashboard."
       }
     ]
   },
   {
-    "id": "sa-scene-mobile-ui",
+    "id": "sa-scene-dynamics-ui",
     "kind": "ui-web",
-    "titleUk": "Live BI Dashboard (Mobile)",
-    "titleEn": "Live BI Dashboard (Mobile)",
-    "captionUk": "Адаптивна мобільна версія того самого serverless-дашборду: швидкий огляд метрик 5 соцмереж і топ-постів із телефона без сторонніх BI-ліцензій.",
-    "captionEn": "Responsive mobile view of the same serverless dashboard: fast review of 5 social platforms and top posts on mobile without paid BI licenses.",
-    "mediaId": "sa-ui-mobile",
+    "titleUk": "2. Динаміка — тренди у часі",
+    "titleEn": "2. Dynamics — Growth Over Time",
+    "captionUk": "Два режими перегляду («Щоденна активність» та «Історія профілів»), перемикання метрик (Перегляди / Охоплення / Залучення / Нові підписники) та автопідсумки періоду.",
+    "captionEn": "Dual-mode trend explorer (Daily Activity & Profile Snapshots) with instant metric toggles (Views / Reach / Engagement / New Followers) and period summaries.",
+    "mediaId": "sa-ui-dynamics",
     "n8nWorkflowId": "",
     "hotspots": [
       {
-        "id": "hs-sa-m1",
+        "id": "hs-sa-dyn-1",
+        "xPct": 48,
+        "yPct": 55,
+        "titleUk": "Мультиплатформна крива росту",
+        "titleEn": "Multi-Platform Growth Curve",
+        "noteUk": "Порівняння пікових днів по всіх 6 каналах на одному графіку або фільтрація окремої соцмережі за 7 / 30 / 90 днів.",
+        "noteEn": "Compare peak days across all 6 networks on one chart or drill into a single channel for 7 / 30 / 90 days."
+      }
+    ]
+  },
+  {
+    "id": "sa-scene-posts-ui",
+    "kind": "ui-web",
+    "titleUk": "3. Публікації — Shorts vs Відео",
+    "titleEn": "3. Posts — Shorts vs Long Video",
+    "captionUk": "Єдиний каталог усіх постів із 6 платформ: авто-розподіл YouTube Shorts, Відео, Reels, Каруселей і Фото, картка «Лідер вибірки» та прямі посилання на оригінали.",
+    "captionEn": "Unified content catalog across all 6 platforms with automatic format classification (YouTube Shorts, Video, Reels, Carousels, Images), Top Post card, and direct links.",
+    "mediaId": "sa-ui-posts",
+    "n8nWorkflowId": "",
+    "hotspots": [
+      {
+        "id": "hs-sa-posts-1",
+        "xPct": 22,
+        "yPct": 30,
+        "titleUk": "Авто-розділення YouTube Shorts і Відео",
+        "titleEn": "Auto YouTube Shorts vs Video Split",
+        "noteUk": "Система автоматично розрізняє YouTube Shorts та довгі відео й дозволяє порівнювати їхню віддачу поруч із TikTok та Reels.",
+        "noteEn": "Automatically separates YouTube Shorts from long-form videos so you can benchmark them alongside TikTok and Reels."
+      }
+    ]
+  },
+  {
+    "id": "sa-scene-comments-ui",
+    "kind": "ui-web",
+    "titleUk": "4. Коментарі — «Сховати мої»",
+    "titleEn": "4. Comments — Hide My Replies",
+    "captionUk": "Єдина стрічка коментарів із усіх підключених соцмереж із пошуком, сортуванням та кнопкою «Сховати мої», щоб миттєво бачити звернення потенційних клієнтів.",
+    "captionEn": "Unified cross-platform comment inbox with search, sorting, and a 1-click 'Hide my replies' filter so real audience and lead questions never get missed.",
+    "mediaId": "sa-ui-comments",
+    "n8nWorkflowId": "",
+    "hotspots": [
+      {
+        "id": "hs-sa-comm-1",
+        "xPct": 28,
+        "yPct": 16,
+        "titleUk": "Фільтр «Сховати мої»",
+        "titleEn": "'Hide My Replies' Filter",
+        "noteUk": "Одним кліком прибирає власні відповіді автора, залишаючи виключно живі коментарі підписників та потенційних клієнтів.",
+        "noteEn": "Filters out the author's own replies in one click, surfacing only external audience feedback and lead inquiries."
+      }
+    ]
+  },
+  {
+    "id": "sa-scene-analytics-ui",
+    "kind": "ui-web",
+    "titleUk": "5. Аналітика — Матриця та інсайти",
+    "titleEn": "5. Analytics — Matrix & Insights",
+    "captionUk": "Індекс віральності, найкращий день тижня, Матриця «Охоплення × ER%», 4 авто-інсайти зрозумілою мовою та кнопка «Копіювати звіт» у Telegram за 1 клік.",
+    "captionEn": "Virality index, best publishing weekday, Reach × ER% matrix, 4 plain-language auto-insights, and 1-click 'Copy Report' for Telegram or team chats.",
+    "mediaId": "sa-ui-analytics",
+    "n8nWorkflowId": "",
+    "hotspots": [
+      {
+        "id": "hs-sa-an-1",
         "xPct": 50,
-        "yPct": 32,
-        "titleUk": "Мобільні KPI-картки",
-        "titleEn": "Mobile KPI Cards",
-        "noteUk": "Миттєве перемикання між LinkedIn, TikTok, Instagram, Threads та Facebook на одному екрані.",
-        "noteEn": "Instant platform switching across LinkedIn, TikTok, Instagram, Threads, and Facebook in one view."
+        "yPct": 52,
+        "titleUk": "Матриця «Охоплення × ER%»",
+        "titleEn": "Reach × ER% Matrix",
+        "noteUk": "Наочна карта ефективності всіх 6 каналів одночасно: де максимальне охоплення, а де найсильніша реакція аудиторії.",
+        "noteEn": "Visual scatter map across all 6 channels showing reach drivers versus highest-engagement networks."
+      },
+      {
+        "id": "hs-sa-an-2",
+        "xPct": 84,
+        "yPct": 45,
+        "titleUk": "Авто-інсайти + «Копіювати звіт»",
+        "titleEn": "Auto-Insights + Copy Report",
+        "noteUk": "4 автоматичні бізнес-висновки та готове текстове зведення, яке копіюється в буфер обміну однією кнопкою.",
+        "noteEn": "4 automated takeaways plus a ready-to-share text digest copied to clipboard in one click."
       }
     ]
   },
   {
     "id": "sa-scene-wf-all",
     "kind": "n8n-json",
-    "titleUk": "n8n: All Platforms (65 нод)",
-    "titleEn": "n8n: All Platforms (65 nodes)",
-    "captionUk": "Головний ETL-пайплайн збору 5 соцмереж (LinkedIn Excel/Python + fallback, Meta Graph API для FB/IG/Threads, Apify для TikTok і коментарів) у 4 Data Tables + BI-агрегація JSON v2.1 у Google Drive.",
-    "captionEn": "Core 5-platform ETL pipeline (LinkedIn Excel/Python + native fallback, Meta Graph API for FB/IG/Threads, Apify for TikTok & comments) into 4 Data Tables + JSON v2.1 BI export to Google Drive.",
+    "titleUk": "n8n: All Platforms (74 ноди)",
+    "titleEn": "n8n: All Platforms (74 nodes)",
+    "captionUk": "Головний ETL-пайплайн збору 6 соцмереж (LinkedIn Excel/Python + fallback, Meta Graph API для FB/IG/Threads, Apify для TikTok і коментарів, YouTube Data API v3 + Analytics API) у 4 n8n Data Tables + BI-звіт JSON v2.1 у Google Drive.",
+    "captionEn": "Core 6-platform ETL pipeline (LinkedIn Excel/Python + fallback, Meta Graph API for FB/IG/Threads, Apify for TikTok & comments, YouTube Data API v3 + Analytics API) into 4 n8n Data Tables + JSON v2.1 backup to Google Drive.",
     "mediaId": "",
     "n8nWorkflowId": "sa-wf-all-platforms",
     "hotspots": []
@@ -1671,10 +2040,10 @@ export const SOCIAL_ANALYTICS_SCENES: CaseSceneDescriptor[] = [
   {
     "id": "sa-scene-wf-dash",
     "kind": "n8n-json",
-    "titleUk": "n8n: Live Dashboard (9 нод)",
-    "titleEn": "n8n: Live Dashboard (9 nodes)",
-    "captionUk": "Serverless BI-бекенд дашборду: один GET Webhook паралельно читає 4 n8n Data Tables, збирає BI-агрегацію та повертає готовий інтерактивний HTML-дашборд.",
-    "captionEn": "Serverless BI dashboard backend: a single GET Webhook reads 4 n8n Data Tables in parallel, builds BI aggregations, and responds with a complete interactive HTML dashboard.",
+    "titleUk": "n8n: Live Dashboard (13 нод)",
+    "titleEn": "n8n: Live Dashboard (13 nodes)",
+    "captionUk": "Serverless BI-бекенд дашборда: один GET Webhook паралельно читає 4 n8n Data Tables, будує BI-агрегацію та віддає інтерактивний 5-вкладочний Glassmorphism-дашборд (Web + Telegram Mini App).",
+    "captionEn": "Serverless BI dashboard backend: a single GET Webhook reads 4 n8n Data Tables in parallel, builds BI aggregations, and serves the interactive 5-tab Glassmorphism dashboard (Web + Telegram Mini App).",
     "mediaId": "",
     "n8nWorkflowId": "sa-wf-live-dashboard",
     "hotspots": []
